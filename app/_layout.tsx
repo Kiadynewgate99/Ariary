@@ -49,16 +49,17 @@ function RootNavigator() {
   const colors = useColors();
   const scheme = useColorScheme();
   const { session, hydrated } = useSession();
-  const { ready } = useFinance();
+  const { ready, needsSetup } = useFinance();
   const segments = useSegments();
   const router = useRouter();
 
-  const inAuthRoute = segments[0] === "welcome" || segments[0] === "login";
+  const inAuthRoute = segments[0] === "welcome" || segments[0] === "login" || segments[0] === "setup";
   useEffect(() => {
     if (!hydrated || !ready) return;
     if (!session && !inAuthRoute) router.replace("/welcome");
-    else if (session && inAuthRoute) router.replace("/");
-  }, [hydrated, ready, session, inAuthRoute, segments, router]);
+    else if (session && needsSetup && segments[0] !== "setup") router.replace("/setup");
+    else if (session && !needsSetup && inAuthRoute) router.replace("/");
+  }, [hydrated, ready, session, needsSetup, inAuthRoute, segments, router]);
 
   if (!hydrated || !ready) {
     return (
@@ -74,6 +75,7 @@ function RootNavigator() {
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="welcome" />
         <Stack.Screen name="login" />
+        <Stack.Screen name="setup" />
         <Stack.Screen name="oauth/callback" />
       </Stack>
       <StatusBar style={scheme === "dark" ? "light" : "dark"} />
