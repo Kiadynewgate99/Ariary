@@ -128,7 +128,7 @@ export default function WelcomeScreen() {
         <Text style={styles.description}>{slides[index].description}</Text>
 
         <Pressable onPress={onNext} accessibilityRole="button" accessibilityLabel={isLast ? "Commencer" : "Suivant"} style={[styles.primaryButton, { backgroundColor: colors.surface }]}>
-          <Text style={[styles.primaryButtonText, { color: colors.primary }]}>{isLast ? "Commencer" : "Suivant"}</Text>
+          <Text style={styles.primaryButtonText}>{isLast ? "Commencer" : "Suivant"}</Text>
         </Pressable>
 
         <Pressable onPress={() => router.push("/login")} accessibilityRole="button" accessibilityLabel="Se connecter" style={styles.secondaryButton}>
@@ -175,7 +175,7 @@ const styles = StyleSheet.create({
   title: { color: "#FFFFFF", fontSize: 30, fontWeight: "900", letterSpacing: -0.5, textAlign: "center" },
   description: { color: "rgba(255,255,255,0.88)", fontSize: 14, lineHeight: 21, textAlign: "center", marginTop: 10, paddingHorizontal: 8 },
   primaryButton: { height: 54, borderRadius: 16, alignItems: "center", justifyContent: "center", marginTop: 22 },
-  primaryButtonText: { fontSize: 16, fontWeight: "900" },
+  primaryButtonText: { color: "#0F5B43", fontSize: 16, fontWeight: "900" },
   secondaryButton: { height: 48, alignItems: "center", justifyContent: "center" },
   secondaryText: { color: "#FFFFFF", fontSize: 14, fontWeight: "800", textDecorationLine: "underline" },
 });
