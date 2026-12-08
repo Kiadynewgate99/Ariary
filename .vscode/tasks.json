@@ -1,0 +1,21 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Ariary : Metro (previsualisation web)",
+      "type": "shell",
+      "command": "corepack pnpm dev:metro",
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Ariary : verifier (types + tests + lint)",
+      "type": "shell",
+      "command": "corepack pnpm check && corepack pnpm test && corepack pnpm lint",
+      "group": "test",
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    }
+  ]
+}
