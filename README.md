@@ -14,7 +14,7 @@ Solde en un regard · Cash, Banque, MVola & Orange Money · Budgets par catégor
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-NativeWind-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
 ![Vitest](https://img.shields.io/badge/Vitest-tests-6E9F18?style=flat-square&logo=vitest&logoColor=white)
-![Sidequest](https://img.shields.io/badge/Sidequest-000000?style=flat-square)
+![Mode sombre](https://img.shields.io/badge/Dark_mode-noir_pur-000000?style=flat-square)
 
 </div>
 
