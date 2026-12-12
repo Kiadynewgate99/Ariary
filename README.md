@@ -15,6 +15,7 @@ Solde en un regard · Cash, Banque, MVola & Orange Money · Budgets par catégor
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-NativeWind-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
 ![Vitest](https://img.shields.io/badge/Vitest-tests-6E9F18?style=flat-square&logo=vitest&logoColor=white)
 ![Sidequest](https://img.shields.io/badge/Sidequest-000000?style=flat-square)
+![Build APK](https://img.shields.io/github/actions/workflow/status/Kiadynewgate99/Ariary/android-apk.yml?style=flat-square&label=Build%20APK)
 
 </div>
 
@@ -26,6 +27,7 @@ Solde en un regard · Cash, Banque, MVola & Orange Money · Budgets par catégor
 - [Les écrans](#les-écrans)
 - [Fonctionnement et calcul des statistiques](#fonctionnement-et-calcul-des-statistiques)
 - [Stack et architecture](#stack-et-architecture)
+- [Compilation APK](#compilation-apk)
 - [Développement](#développement)
 
 ---
@@ -281,8 +283,27 @@ Tous les montants sont des **entiers Ariary** affichés avec les séparateurs de
 | État        | Contexte React ; calculs purs dérivés dans `lib/finance/calculations.ts` |
 | Persistance | AsyncStorage cloisonné par compte (`ariary-finance-v2:<identifiant>`)    |
 | Qualité     | ESLint (config Expo), Vitest, graphiques SVG faits maison                |
+| CI / build  | GitHub Actions — compilation APK Android automatisée (voir ci-dessous)   |
 
 Architecture détaillée, audit et plan d'opération (phases P2/P3) : [`architecture.md`](architecture.md). Exigences produit : [`requirements.md`](requirements.md).
+
+---
+
+## Compilation APK
+
+L'APK Android est compilé par **GitHub Actions** (aucun SDK Android requis en local) via le workflow [`.github/workflows/android-apk.yml`](.github/workflows/android-apk.yml), déclenché manuellement :
+
+1. Onglet **Actions** du dépôt → _Build Android APK_ → **Run workflow**
+2. Le runner installe les dépendances (version de pnpm lue depuis `packageManager`), génère le projet natif (`expo prebuild --platform android`), installe la plateforme et les build-tools du `compileSdk` cible (36), puis lance `./gradlew assembleDebug`
+3. L'APK est publié en **artefact téléchargeable** du run : `Ariary-debug-apk` (contient `app-debug.apk`)
+
+Caractéristiques du build actuel :
+
+- **Debug signé avec la clé de debug** : installable directement sur un appareil (transfert du fichier + autorisation « installer depuis cette source »), destiné aux tests et à la prévisualisation sur téléphone réel
+- **Multi-ABI** (`armeabi-v7a` + `arm64-v8a`), moteur Hermes, nouvelle architecture activée — environ 123 Mo en l'état
+- Le badge en tête de ce README reflète le statut du dernier run du workflow
+
+Pour la **publication** (Play Store ou distribution large), l'étape suivante sera un build **release signé** avec une vraie keystore (EAS Build ou secret de signature dans le même workflow) : APK/AAB plus léger, signature stable entre versions.
 
 ---
 
