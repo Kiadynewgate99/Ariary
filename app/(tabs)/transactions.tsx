@@ -27,11 +27,18 @@ export default function TransactionsScreen() {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<Filter>("all");
 
+  // SectionList attend le champ `data` par section (notre domaine utilise `items`).
   const sections = useMemo(
-    () => groupTransactionsByDay(filterTransactions(transactions, accounts, { query, type: filter })),
+    () =>
+      groupTransactionsByDay(filterTransactions(transactions, accounts, { query, type: filter })).map((group) => ({
+        key: group.key,
+        label: group.label,
+        net: group.net,
+        data: group.items,
+      })),
     [transactions, accounts, query, filter],
   );
-  const totalCount = sections.reduce((sum, section) => sum + section.items.length, 0);
+  const totalCount = sections.reduce((sum, section) => sum + section.data.length, 0);
 
   return (
     <ScreenContainer safeAreaClassName="bg-background">
