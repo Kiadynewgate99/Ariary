@@ -47,7 +47,8 @@ jobs:
         run: |
           SDKMANAGER="$(command -v sdkmanager || echo "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager")"
           echo "sdkmanager = $SDKMANAGER"
-          SDK=$(grep -rhoE 'compileSdkVersion[= ]+[0-9]+' android/build.gradle android/gradle.properties 2>/dev/null | head -1 | grep -oE '[0-9]+$')
+          # compileSdkVersion est fourni par le plugin Expo (36 pour SDK 58) : détection non bloquante.
+          SDK=$(grep -rhoE 'compileSdkVersion[= :]+[0-9]+' android/build.gradle android/gradle.properties 2>/dev/null | head -1 | grep -oE '[0-9]+$' || true)
           SDK=${SDK:-36}
           echo "compileSdk = $SDK"
           yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
