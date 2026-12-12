@@ -1,4 +1,4 @@
-# Ariary — finances personnelles en Ariary
+# Ariary :finances personnelles en Ariary
 
 Application mobile (Expo / React Native) de suivi de finances personnelles en Ariary, pensée pour Madagascar : cash, banque, MVola et Orange Money dans un carnet clair, **100 % local** — chaque compte démarre à zéro et ses données ne quittent jamais l'appareil.
 
